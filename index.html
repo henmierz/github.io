@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mobile-fixes.css">
 <style>
   :root {
     --blue: #1A6EFF;
@@ -22,6 +23,7 @@
     --white: #FAFAFA;
     --border: #E2E2E0;
     --gradient: linear-gradient(90deg, var(--blue-dark) 0%, var(--blue) 25%, var(--blue) 75%, var(--blue-light) 100%);
+    --hero-graphic-scale: 1.2;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -70,7 +72,7 @@
   }
   .hero-headline {
     font-family: 'Space Grotesk', sans-serif; font-weight: 700;
-    font-size: clamp(36px, 4.5vw, 20px); line-height: 1.15;
+    font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15;
     letter-spacing: -0.03em; color: var(--black); margin-bottom: 24px;
   }
   .hero-headline .accent { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
@@ -94,6 +96,27 @@
 
   /* Hero Illustration */
   .hero-right { display: flex; justify-content: center; align-items: center; animation: fadeUp 0.8s 0.2s ease both; }
+  .hero-graphic-wrap {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  overflow: visible;
+  border-radius: 24px;
+  transform: scale(var(--hero-graphic-scale));
+  transform-origin: center center;
+}
+.hero-graphic-wrap iframe {
+  position: absolute;
+  width: 775px;
+  height: 775px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: none;
+  pointer-events: none;
+  transform-origin: center center;
+}
+
   .hero-illustration {
     width: 100%; max-width: 500px; aspect-ratio: 1; border-radius: 24px;
     background: linear-gradient(135deg, #0A1628 0%, #0D2052 30%, #1A4FCC 60%, #1565FF 80%, #4B91FF 100%);
@@ -391,19 +414,22 @@
 
 <nav id="navbar">
   <a href="index.html" class="nav-name">Henry Mierzwa</a>
-  <ul class="nav-links">
+  <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
     <li><a href="index.html" class="active">Work</a></li>
     <li><a href="music.html">Music</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="#" onclick="openResumeModal(event)">Resume</a></li>
   </ul>
 </nav>
+<div class="nav-overlay" id="navOverlay"></div>
 
 <section class="hero">
   <div class="hero-left">
-    <!--
-    <p class="hero-eyebrow">Product Marketing Manager & Producer / DJ</p>
-    -->
     <h1 class="hero-headline">
       Hi, I'm Henry, a <span class="accent">product marketer</span> with a passion for storytelling and creative endeavors
     </h1>
@@ -412,42 +438,13 @@
       <br>Founder & Producer/DJ at <span style="color: black;">Galena Crew</span>
       <br>I build products and brands that connect, in boardrooms and on dancefloors
     </p>
-    <!-- 
-    <div class="hero-tags">
-      <span class="tag">Product Marketing</span>
-      <span class="tag">Go-To-Market</span>
-      <span class="tag">DJ & Producer</span>
-      <span class="tag">Brand Strategy</span>
-    </div>
-    -->
     <a href="#work" class="hero-cta">See my work <span class="case-arrow">→</span></a>
   </div>
   <div class="hero-right">
-    <iframe 
-      src="hero-graphic.html" 
-      frameborder="0"
-      width="775" 
-      height="775"
-      style="border: none; overflow: hidden; transform: scale(0.75); position: absolute; pointer-events: none;"
-    ></iframe>
-    <!--
-    <div class="hero-illustration">
-      <div class="illu-grid"></div>
-      <div class="illu-glow"></div>
-      <div class="illu-content">
-        <span class="illu-badge">Chicago, IL</span>
-        <span class="illu-initials">HM</span>
-        <div class="illu-dots">
-          <div class="illu-dot"></div>
-          <div class="illu-dot"></div>
-          <div class="illu-dot"></div>
-        </div>
-      </div>
-      <span class="illu-corner tl">PMM</span>
-      <span class="illu-corner br">Galena Crew</span>
-    </div>
-    -->
+  <div class="hero-graphic-wrap">
+    <iframe src="hero-graphic.html" frameborder="0"></iframe>
   </div>
+</div>
 </section>
 
 <section class="featured-work" id="work">
@@ -523,6 +520,54 @@
     </div>
   </div>
 </footer>
+
+<!-- Hamburger menu script -->
+<script>
+  // Hamburger menu toggle
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  const navOverlay = document.getElementById('navOverlay');
+
+  if (hamburgerBtn) {
+    hamburgerBtn.addEventListener('click', function() {
+      hamburgerBtn.classList.toggle('is-open');
+      navLinks.classList.toggle('is-open');
+      navOverlay.classList.toggle('is-open');
+      document.body.style.overflow = navLinks.classList.contains('is-open') ? 'hidden' : '';
+    });
+
+    navOverlay.addEventListener('click', function() {
+      hamburgerBtn.classList.remove('is-open');
+      navLinks.classList.remove('is-open');
+      navOverlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+    });
+
+    // Close menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        hamburgerBtn.classList.remove('is-open');
+        navLinks.classList.remove('is-open');
+        navOverlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+</script>
+
+<!-- Hero graphic scaling script -->
+<script>
+  function scaleHeroGraphic() {
+    var wrap = document.querySelector('.hero-graphic-wrap');
+    var iframe = wrap && wrap.querySelector('iframe');
+    if (!wrap || !iframe) return;
+    var scale = wrap.offsetWidth / 775;
+    iframe.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
+  window.addEventListener('resize', scaleHeroGraphic);
+  window.addEventListener('load', scaleHeroGraphic);
+  scaleHeroGraphic();
+</script>
 
 <!-- ========== RESUME MODAL — copy this entire block to any page ========== -->
 <style>

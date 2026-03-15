@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mobile-fixes.css">
 <style>
   :root {
     --blue: #1A6EFF; --blue-light: #4B91FF; --blue-dark: #0A4FCC;
@@ -35,6 +36,8 @@
   .nav-links a.active { color: white; }
   nav.scrolled .nav-links a { color: var(--gray); }
   nav.scrolled .nav-links a:hover, nav.scrolled .nav-links a.active { color: var(--black); }
+  .hamburger span { background: white; }
+  nav.scrolled .hamburger span { background: var(--black); }
 
   /* ===== HERO CAROUSEL ===== */
   .hero-carousel { position: relative; width: 100%; height: 100vh; overflow: hidden; background: #060a18; }
@@ -280,13 +283,19 @@
 
 <nav id="navbar">
   <a href="index.html" class="nav-name">Henry Mierzwa</a>
-  <ul class="nav-links">
+  <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
     <li><a href="index.html">Work</a></li>
     <li><a href="music.html" class="active">Music</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="#" onclick="openResumeModal(event)">Resume</a></li>
   </ul>
 </nav>
+<div class="nav-overlay" id="navOverlay"></div>
 
 <!-- ===== HERO CAROUSEL ===== -->
 <section class="hero-carousel" id="heroCarousel">
@@ -471,6 +480,40 @@
     </div>
   </div>
 </footer>
+
+
+<script>
+  // Hamburger menu toggle
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  const navOverlay = document.getElementById('navOverlay');
+
+  if (hamburgerBtn) {
+    hamburgerBtn.addEventListener('click', function() {
+      hamburgerBtn.classList.toggle('is-open');
+      navLinks.classList.toggle('is-open');
+      navOverlay.classList.toggle('is-open');
+      document.body.style.overflow = navLinks.classList.contains('is-open') ? 'hidden' : '';
+    });
+
+    navOverlay.addEventListener('click', function() {
+      hamburgerBtn.classList.remove('is-open');
+      navLinks.classList.remove('is-open');
+      navOverlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+    });
+
+    // Close menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        hamburgerBtn.classList.remove('is-open');
+        navLinks.classList.remove('is-open');
+        navOverlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+</script>
 
 <!-- RESUME MODAL -->
 <style>

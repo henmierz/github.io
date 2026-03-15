@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;1,351&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mobile-fixes.css">
 <style>
   :root {
     --blue: #1A6EFF;
@@ -72,7 +73,7 @@
 
   .about-intro-heading {
     font-family: 'Space Grotesk', sans-serif; font-weight: 700;
-    font-size: clamp(36px, 4.5vw, 20px); line-height: 1.15;
+    font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15;
     letter-spacing: -0.03em; color: var(--black); margin-bottom: 24px;
   }
   .about-intro-heading span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
@@ -560,13 +561,19 @@
 
 <nav id="navbar">
   <a href="index.html" class="nav-name">Henry Mierzwa</a>
-  <ul class="nav-links">
+  <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
     <li><a href="index.html">Work</a></li>
     <li><a href="music.html">Music</a></li>
     <li><a href="about.html" class="active">About</a></li>
     <li><a href="#" onclick="openResumeModal(event)">Resume</a></li>
   </ul>
 </nav>
+<div class="nav-overlay" id="navOverlay"></div>
 
 <section class="about-hero">
   <div class="about-hero-text">
@@ -680,6 +687,40 @@
     </div>
   </div>
 </footer>
+
+
+<script>
+  // Hamburger menu toggle
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  const navOverlay = document.getElementById('navOverlay');
+
+  if (hamburgerBtn) {
+    hamburgerBtn.addEventListener('click', function() {
+      hamburgerBtn.classList.toggle('is-open');
+      navLinks.classList.toggle('is-open');
+      navOverlay.classList.toggle('is-open');
+      document.body.style.overflow = navLinks.classList.contains('is-open') ? 'hidden' : '';
+    });
+
+    navOverlay.addEventListener('click', function() {
+      hamburgerBtn.classList.remove('is-open');
+      navLinks.classList.remove('is-open');
+      navOverlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+    });
+
+    // Close menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        hamburgerBtn.classList.remove('is-open');
+        navLinks.classList.remove('is-open');
+        navOverlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+</script>
 
 <!-- ========== RESUME MODAL — copy this entire block to any page ========== -->
 <style>
